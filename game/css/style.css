@@ -1,0 +1,62 @@
+/* Solstice Ridge GP — page and HUD styling. The HUD sits on the frame edges
+   and never covers the road: lap and position top-left, speed top-right. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: #0b0e1a; height: 100%; overflow: hidden; }
+body { font-family: "Arial Black", Arial, Helvetica, sans-serif; color: #fff; }
+#stage { position: relative; width: 1280px; height: 800px; margin: 0 auto; }
+#game { display: block; width: 1280px; height: 800px; background: #79a6d2; }
+#hud { position: absolute; inset: 0; pointer-events: none; }
+.panel {
+  position: absolute; background: rgba(8, 12, 28, 0.78); border: 2px solid rgba(255,255,255,0.35);
+  border-radius: 10px; padding: 6px 14px; text-align: center; line-height: 1.05;
+}
+.panel .label { display: block; font-size: 13px; letter-spacing: 3px; color: #ffd23e; }
+.panel span:not(.label):not(.unit) { font-size: 30px; }
+.panel .unit { font-size: 13px; color: #cdd6ff; margin-left: 4px; }
+#hud-lap { top: 14px; left: 14px; }
+#hud-pos { top: 14px; left: 150px; }
+#hud-speed { top: 14px; right: 14px; min-width: 170px; }
+#hud-speed span:not(.label):not(.unit) { font-size: 40px; }
+#hud-time { top: 14px; right: 204px; }
+#minimap {
+  position: absolute; left: 14px; bottom: 14px; background: rgba(8, 12, 28, 0.78);
+  border: 2px solid rgba(255,255,255,0.35); border-radius: 10px;
+}
+#lights { position: absolute; top: 96px; left: 50%; transform: translateX(-50%); display: none; gap: 18px; }
+.light {
+  width: 44px; height: 44px; border-radius: 50%; background: #2a2f45;
+  border: 4px solid #111; box-shadow: 0 0 0 3px rgba(255,255,255,0.25);
+}
+.light.on { background: #ff2e2e; box-shadow: 0 0 26px 8px rgba(255,46,46,0.75); }
+.light.go { background: #2eff5e; box-shadow: 0 0 26px 8px rgba(46,255,94,0.75); }
+#banner {
+  position: absolute; top: 200px; left: 50%; transform: translateX(-50%);
+  font-size: 64px; letter-spacing: 6px; color: #ffd23e;
+  text-shadow: 0 4px 0 #7a2e00, 0 8px 24px rgba(0,0,0,0.6); display: none; white-space: nowrap;
+}
+#message {
+  position: absolute; bottom: 180px; left: 50%; transform: translateX(-50%);
+  font-size: 26px; color: #fff; text-shadow: 0 2px 8px #000; display: none; white-space: nowrap;
+}
+#title {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  background: linear-gradient(180deg, rgba(10,14,34,0.25) 0%, rgba(10,14,34,0.72) 78%);
+}
+#title h1 { font-size: 72px; letter-spacing: 4px; color: #ffd23e; text-shadow: 0 5px 0 #7a2e00, 0 10px 30px rgba(0,0,0,0.7); }
+#title .sub { font-size: 22px; margin-top: 10px; color: #eaf0ff; }
+#title .track { font-size: 17px; margin-top: 26px; color: #9fe8ff; letter-spacing: 1px; }
+#title .controls { font-size: 16px; margin-top: 12px; color: #cdd6ff; }
+#title .go { font-size: 26px; margin-top: 34px; color: #2eff5e; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0.25; } }
+#results {
+  position: absolute; inset: 0; display: none; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  background: rgba(8, 12, 28, 0.82);
+}
+#results h2 { font-size: 56px; color: #ffd23e; }
+#results table { margin-top: 24px; font-size: 22px; border-collapse: collapse; }
+#results td { padding: 6px 18px; text-align: left; }
+#results td:last-child { text-align: right; }
+#results .you td { color: #2eff5e; }
+#results p { margin-top: 26px; font-size: 18px; color: #cdd6ff; }
